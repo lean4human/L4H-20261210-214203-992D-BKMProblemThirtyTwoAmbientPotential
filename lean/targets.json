@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-214203-992D-BKMProblemThirtyTwoAmbientPotential",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Find the potential term $V(X)$ of the spherical Hamiltonian $\\widetilde I_0=\\tfrac12\\|Y\\|^2+V(X)$ in ambient Cartesian coordinates. Here $Y$ is the tangent vector dual to the cotangent momentum under the standard sphere metric. In (32) the potential is the coefficient of $t^{N-1}$ in the polynomial of degree at most $N-1$ interpolating the values $\\widetilde U(q_i)$, so\n$$\nV(X)=\\sum_{i=1}^N\\frac{\\widetilde U(q_i)}{\\prod_{1\\le j\\le N,\\ j\\ne i}(q_i-q_j)}.\n$$\nShow that $\\det M\\ne 0$ and that the ambient formula is\n$$\nV(X)=\\frac{\\det M[N-1\\leftarrow b]}{\\det M}.\n$$",
+          "title": "The BKM spherical potential in ambient coordinates",
+          "value": "Compute the potential energy of the spherical Benenti reduction from the Cartesian position and the fixed BKM and level parameters, uniformly in the number of gaps."
+        },
+        "zh": {
+          "statement": "在环境笛卡尔坐标中求球面哈密顿量 $\\widetilde I_0=\\tfrac12\\|Y\\|^2+V(X)$ 的势项 $V(X)$。这里 $Y$ 是标准球面度量下余切动量的对偶切向量。在式 (32) 中，势是插值 $\\widetilde U(q_i)$ 所得次数至多为 $N-1$ 的多项式的 $t^{N-1}$ 项系数，即\n$$\nV(X)=\\sum_{i=1}^N\\frac{\\widetilde U(q_i)}{\\prod_{1\\le j\\le N,\\ j\\ne i}(q_i-q_j)}.\n$$\n证明 $\\det M\\ne 0$，并证明环境坐标公式为\n$$\nV(X)=\\frac{\\det M[N-1\\leftarrow b]}{\\det M}.\n$$",
+          "title": "BKM 球面系统势的环境坐标公式",
+          "value": "对任意能隙数，由笛卡尔位置、固定的 BKM 参数及积分值参数计算球面 Benenti 约化的势能。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "Section 5.2, PDF pages 37–38, Problem 32, first sentence on page 38",
+        "path": "README.md",
+        "prior_credit": "The paper identifies the KdV instance with the classical Neumann system and points to the sphero-ellipsoidal coordinate formula in Dullin et al., equations 15–16.",
+        "revision": "20274fe6e6a6f24ffb9ca11e4ae0bd0369e90ae4",
+        "sha256": "f06adc4e127fd4393151dd545d3c672ccf5621e906c628fd556a01931c4798a1"
+      },
+      "state": "preparing",
+      "target_digest": "9f413def3387cea975bda72b132092563b75b4d007826840a4a379f1c7b03a2a"
+    }
+  }
 }
