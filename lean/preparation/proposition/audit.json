@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A nonzero constant m is permitted. For type IV with one component, the degree bound forces m to be constant.",
+      "clause": "bkm-parameters",
+      "conclusion": "The equality for the transformed potential is asserted for every admissible set of BKM polynomial parameters.",
+      "definitions": "The polynomial c is monic of degree twice the gap count plus the component count. The original kinetic factor is one and its potential is c divided by m.",
+      "dependencies": "Sections 2.1 and 2.2 give the bounds on m. Section 5.2 immediately after equation (32) gives the degree and monicity of c, its type IV coefficient and the original separated functions.",
+      "hypotheses": "The nonzero polynomial m has degree at most the component count. Type IV additionally requires strictly smaller degree and vanishing of the coefficient immediately below the leading term of c.",
+      "nonvacuity": "For every positive pair of counts, a monomial of the prescribed degree and the constant polynomial one satisfy the polynomial hypotheses, including the type IV restrictions.",
+      "quantifiers": "The gap count and component count range independently over positive natural numbers, and the polynomial data are real.",
+      "scope_and_credit": "These are the polynomial data of the BKM reductions used by Bolsinov, Konyaev and Matveev. The calculation uses the data independently of the flow parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either level polynomial may be zero. The chart excludes separated points equal to roots of the new kinetic factor or zeros of m.",
+      "clause": "transformed-separation",
+      "conclusion": "The separated value used by the Lean sum is the new numerator divided by the new denominator, preserving the signs and the additive normalization in equation (33).",
+      "definitions": "The new kinetic factor is minus four times the product over the ordered roots. The denominator is m times this factor, and the numerator is c minus m times the old level polynomial plus the denominator times the new level polynomial.",
+      "dependencies": "Lean lines 8 and 11 bind the level polynomials and line 33 evaluates the quotient. Lemma 5.1 supplies equation (33) and the following paragraph fixes the leading kinetic coefficient.",
+      "hypotheses": "The two level polynomials have degree strictly below the gap count. Potential values are taken at points with a nonzero denominator.",
+      "nonvacuity": "The two level polynomials may both be zero, and every strictly increasing real root list defines a new kinetic factor.",
+      "quantifiers": "The construction allows both lists of level values and each strictly increasing list of real kinetic roots.",
+      "scope_and_credit": "The paper attributes the level transformation in Lemma 5.1 to Konyaev and Matveev, reference 86. The target uses the algebraic relation on regular points.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strict interlacing keeps the nodes away from interval endpoints. The chart excludes poles at zeros of m.",
+      "clause": "regular-spherical-chart",
+      "conclusion": "The corresponding nodes are distinct and the new denominator is nonzero at each node. The modulus of the remainder calculation is determined by the Cartesian position.",
+      "definitions": "Ambient indices range from zero through the gap count. Each separated node lies between consecutive roots. The ambient polynomial uses each Cartesian square times the product omitting its corresponding factor.",
+      "dependencies": "Page 38 gives the rational coordinate identity and residues. Clearing the common denominator gives the Lean polynomial identity, with adjacent indices castSucc and succ.",
+      "hypotheses": "The Cartesian squares sum to one, the roots increase strictly, and m is nonzero at each node. The ambient polynomial equals the product of separated factors.",
+      "nonvacuity": "Each interval contains a node outside the finite zero set of m. The residue formula gives positive coordinate squares whose sum is one by comparing leading coefficients.",
+      "quantifiers": "Ambient positions and separated coordinates range over those satisfying the unit sphere equation, strict interlacing and their coordinate identity.",
+      "scope_and_credit": "Bolsinov, Konyaev and Matveev use sphero-ellipsoidal coordinates and cite equations 15 and 16 of Dullin and coauthors for the coordinate formulas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one gap the matrix is one by one, and replacing its final column means replacing column zero.",
+      "clause": "cartesian-matrix",
+      "conclusion": "The matrix and right-hand column depend on ambient position and fixed parameters. Lean computes the determinant quotient using the selected column replacement.",
+      "definitions": "A matrix column is the remainder coefficients of the denominator times its indexed power, and the right-hand column contains the numerator remainder coefficients. Replacement acts on the indexed column.",
+      "dependencies": "The page 38 coordinate equation fixes the modulus and equation (33) fixes numerator and denominator. Lean uses modByMonic and coeff in ascending coefficient order.",
+      "hypotheses": "The ambient polynomial is monic of degree equal to the gap count. The row indices therefore cover all possible remainder coefficients.",
+      "nonvacuity": "The denominator is nonzero at the distinct nodes. Evaluating at those nodes identifies multiplication by the denominator in the remainder ring with an invertible diagonal map.",
+      "quantifiers": "For each admissible position and parameter choice, matrix rows and columns range from zero to one less than the gap count.",
+      "scope_and_credit": "The remainder matrix is the formalization's expression for the requested ambient calculation. The paper supplies the separation and coordinate identities it uses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one node the omitted-index product is empty and equals one. The highest coefficient has index zero and the formula becomes the single separated evaluation.",
+      "clause": "ambient-potential",
+      "conclusion": "The coefficient matrix has nonzero determinant, and the Lagrange sum equals the determinant after replacing the final column by the right-hand column divided by the original determinant.",
+      "definitions": "The first Stäckel integral is the top coefficient of the separated interpolating polynomial. Its potential term is the leading-coefficient Lagrange sum used on the left in Lean.",
+      "dependencies": "Equation (32) singles out the first integral as the leading coefficient. The target equates its momentum-independent coefficient with the final coefficient from the ambient matrix calculation.",
+      "hypotheses": "Distinct nodes give nonzero Lagrange difference products. The nonzero values of m and of the kinetic factor make the separated potential values defined.",
+      "nonvacuity": "The regular chart contains admissible points. At every such point the equality fixes the potential by a specified expression in the Cartesian coordinates.",
+      "quantifiers": "The determinant condition and potential equality hold for each regular position and every fixed parameter choice satisfying the hypotheses. The potential depends only on position.",
+      "scope_and_credit": "Bolsinov, Konyaev and Matveev separately request the potential in the first sentence of Problem 32 and the full family of ambient first integrals in the second.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "936b4b8d53bcb80727917641bacb3e39f8d3b4ee6cffea8214fb3eafebda2be5",
+  "repository": "lean4human/L4H-20261210-214203-992D-BKMProblemThirtyTwoAmbientPotential",
+  "reviewer_operation": "site-review-voOuh4nlFWFBejft2aZP5C_4ZQnSOLIJomq3z7qyfFE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper asks two separately worded questions in Problem 32. The first is fully addressed on the regular spherical chart by the determinant assertion and the equality specifying its potential from position and fixed parameters. The review accounts for the BKM input degrees, both level polynomials in equation (33), the coordinate relation, the separated evaluation in equation (32) and the Cartesian determinant calculation. The second request concerns all first integrals and has its own candidate. The surrounding Neumann discussion supplies a classical special case and the cited coordinate formula supplies the change of variables.",
+  "source_digest": "f06adc4e127fd4393151dd545d3c672ccf5621e906c628fd556a01931c4798a1",
+  "target_id": "proposition"
+}

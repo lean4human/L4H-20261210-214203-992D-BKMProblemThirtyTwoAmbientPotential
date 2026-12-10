@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N,n\\ge 1$ be integers. In the $N$-gap reduction of an $n$-component BKM system, take real polynomials $c,m$ with $c$ monic of degree $2N+n$, $m\\ne 0$, and $\\deg m\\le n$. For type IV, $\\deg m<n$ and $[t^{2N+n-1}]c=0$. The original Stäckel system (32) has kinetic factor $f\\equiv 1$ and separated potential $U(t)=c(t)/m(t)$.",
+      "id": "bkm-parameters",
+      "lean_fragment": "    ∀ (N n : ℕ), 0 < N → 0 < n →\n    ∀ (isTypeIV : Bool) (c m h hNew : Polynomial ℝ),\n      c.Monic → c.natDegree = 2 * N + n → m ≠ 0 → m.natDegree ≤ n →\n      (isTypeIV = true → m.natDegree < n ∧ c.coeff (2 * N + n - 1) = 0) →\n      h.natDegree < N → hNew.natDegree < N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose real numbers $a_0<\\cdots<a_N$ and set $F(t)=-4\\prod_{\\alpha=0}^N(t-a_\\alpha)$, the new kinetic factor. Write the two level polynomials in (33) as $H(t)=\\sum_{j=0}^{N-1}h_jt^{N-1-j}$ and $\\widetilde H(t)=\\sum_{j=0}^{N-1}\\widetilde h_jt^{N-1-j}$. Keep both polynomials as parameters of the construction. With $D=mF$ and $B=c-mH+D\\widetilde H$, equation (33) gives $\\widetilde U(t)=B(t)/D(t)$ wherever $D(t)\\ne 0$.",
+      "id": "transformed-separation",
+      "lean_fragment": "      let F : Polynomial ℝ := Polynomial.C (-4) * Finset.prod Finset.univ factor\n      let denominator := m * F\n      let numerator := c - m * h + denominator * hNew",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Work on the regular spherical coordinate chart $a_{i-1}<q_i<a_i$ for $1\\le i\\le N$, with $m(q_i)\\ne 0$ for all $i$. For a point $X=(X_0,\\ldots,X_N)$ on the unit sphere, the coordinate identity in the paper gives\n$$\nP_X(t)=\\sum_{\\alpha=0}^{N}X_\\alpha^2\\prod_{\\beta\\ne\\alpha}(t-a_\\beta)=\\prod_{i=1}^N(t-q_i).\n$$\nIn all ambient products the indices run from $0$ to $N$ unless otherwise specified.",
+      "id": "regular-spherical-chart",
+      "lean_fragment": "    ∀ (a X : Fin (N + 1) → ℝ) (q : Fin N → ℝ),\n      StrictMono a →\n      (∀ i : Fin N, a i.castSucc < q i ∧ q i < a i.succ) →\n      Finset.sum Finset.univ (fun α => X α ^ 2) = 1 →\n      (∀ i, m.eval (q i) ≠ 0) →\n      let factor := fun α : Fin (N + 1) => Polynomial.X - Polynomial.C (a α)\n      let P : Polynomial ℝ :=\n        Finset.sum Finset.univ fun α =>\n          Polynomial.C (X α ^ 2) *\n            Finset.prod (Finset.univ.erase α) factor\n      P = Finset.prod Finset.univ (fun i => Polynomial.X - Polynomial.C (q i)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a polynomial $A$, let $\\operatorname{rem}_{P_X}A$ denote the remainder of $A$ on division by the monic polynomial $P_X$. Define the matrix $M$ and column $b$ by\n$$\nM_{ij}=[t^i]\\operatorname{rem}_{P_X}(Dt^j),\\qquad b_i=[t^i]\\operatorname{rem}_{P_X}B,\\qquad 0\\le i,j<N.\n$$\nLet $M[k\\leftarrow b]$ denote $M$ with its column of index $k$ replaced by $b$. The entries of $M$ and $b$ use only the ambient coordinates and the fixed parameters.",
+      "id": "cartesian-matrix",
+      "lean_fragment": "      let coefficientMatrix : Matrix (Fin N) (Fin N) ℝ :=\n        fun i j => (Polynomial.modByMonic (denominator * Polynomial.X ^ j.val) P).coeff i.val\n      let rhs : Fin N → ℝ := fun i => (Polynomial.modByMonic numerator P).coeff i.val\n      let w : ℕ → ℝ := fun k =>\n        let replaced : Matrix (Fin N) (Fin N) ℝ :=\n          fun i j => if j.val = k then rhs i else coefficientMatrix i j\n        replaced.det / coefficientMatrix.det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Find the potential term $V(X)$ of the spherical Hamiltonian $\\widetilde I_0=\\tfrac12\\|Y\\|^2+V(X)$ in ambient Cartesian coordinates. Here $Y$ is the tangent vector dual to the cotangent momentum under the standard sphere metric. In (32) the potential is the coefficient of $t^{N-1}$ in the polynomial of degree at most $N-1$ interpolating the values $\\widetilde U(q_i)$, so\n$$\nV(X)=\\sum_{i=1}^N\\frac{\\widetilde U(q_i)}{\\prod_{1\\le j\\le N,\\ j\\ne i}(q_i-q_j)}.\n$$\nShow that $\\det M\\ne 0$ and that the ambient formula is\n$$\nV(X)=\\frac{\\det M[N-1\\leftarrow b]}{\\det M}.\n$$",
+      "id": "ambient-potential",
+      "lean_fragment": "      let newPotential : ℝ → ℝ := fun t => numerator.eval t / denominator.eval t\n      coefficientMatrix.det ≠ 0 ∧\n        Finset.sum Finset.univ (fun i =>\n          newPotential (q i) /\n            Finset.prod (Finset.univ.erase i) (fun j => q i - q j)) =\n          w (N - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-20274fe6e6a6f24ffb9ca11e4ae0bd0369e90ae4",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement identifies the potential with a determinant quotient from the ambient coordinate polynomial and requires the denominator determinant to be nonzero throughout the regular chart.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev ask for the ambient potential in Problem 32. They credit Konyaev and Matveev for the level transformation and cite Dullin and coauthors for the coordinate identity. The classical Neumann system illustrates the Korteweg–de Vries case.",
+      "motivation": "An ambient formula lets one evaluate the spherical potential from the Cartesian position and fixed reduction parameters without recovering the separated coordinates.",
+      "statement": "Find the potential term $V(X)$ of the spherical Hamiltonian $\\widetilde I_0=\\tfrac12\\|Y\\|^2+V(X)$ in ambient Cartesian coordinates. Here $Y$ is the tangent vector dual to the cotangent momentum under the standard sphere metric. In (32) the potential is the coefficient of $t^{N-1}$ in the polynomial of degree at most $N-1$ interpolating the values $\\widetilde U(q_i)$, so\n$$\nV(X)=\\sum_{i=1}^N\\frac{\\widetilde U(q_i)}{\\prod_{1\\le j\\le N,\\ j\\ne i}(q_i-q_j)}.\n$$\nShow that $\\det M\\ne 0$ and that the ambient formula is\n$$\nV(X)=\\frac{\\det M[N-1\\leftarrow b]}{\\det M}.\n$$",
+      "title": "The BKM spherical potential in ambient coordinates"
+    },
+    "zh": {
+      "contribution": "形式化命题用环境坐标多项式构造系数矩阵，将势能写为两个行列式的比值，并要求分母行列式在正则坐标域内非零。",
+      "credit": "阿列克谢·博尔西诺夫、安德烈·科尼亚耶夫和弗拉基米尔·马特维耶夫在第 32 题提出环境坐标中的势能问题。原文将积分值变换归于科尼亚耶夫和马特维耶夫的引理，将坐标恒等式指向达林等人的工作，并以经典诺伊曼系统说明科特韦格–德弗里斯特例。",
+      "motivation": "只用球面上的笛卡尔位置和固定的约化参数计算势能，可以省去从位置反求分离坐标的步骤。",
+      "statement": "在环境笛卡尔坐标中求球面哈密顿量 $\\widetilde I_0=\\tfrac12\\|Y\\|^2+V(X)$ 的势项 $V(X)$。这里 $Y$ 是标准球面度量下余切动量的对偶切向量。在式 (32) 中，势是插值 $\\widetilde U(q_i)$ 所得次数至多为 $N-1$ 的多项式的 $t^{N-1}$ 项系数，即\n$$\nV(X)=\\sum_{i=1}^N\\frac{\\widetilde U(q_i)}{\\prod_{1\\le j\\le N,\\ j\\ne i}(q_i-q_j)}.\n$$\n证明 $\\det M\\ne 0$，并证明环境坐标公式为\n$$\nV(X)=\\frac{\\det M[N-1\\leftarrow b]}{\\det M}.\n$$",
+      "title": "BKM 球面系统势的环境坐标公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-214203-992D-BKMProblemThirtyTwoAmbientPotential",
+  "review_scope": {
+    "boundary_cases": "The interlacing and nonzero denominator conditions specify the regular open chart. The one-gap case is included with a one by one matrix and an empty product.",
+    "correspondence": {
+      "conclusion": "Lean requires the remainder coefficient matrix to be invertible and identifies the potential with the final coefficient obtained from the determinant quotient.",
+      "correspondence": "The power order in the Stäckel system singles out the leading coefficient for the Hamiltonian. The Lagrange sum and the last column determinant quotient compute that coefficient from separated and ambient data respectively.",
+      "definitions": "The regular spherical chart gives a monic position polynomial with the separated nodes as roots. The matrix acts on coefficients of polynomial remainders, and the replaced column holds the remainder coefficients of the numerator.",
+      "hypotheses": "The positive dimensions, BKM polynomial data, ordered kinetic roots, level polynomials, unit sphere, strict interlacing and nonvanishing separated denominators are the inputs of the frozen calculation.",
+      "reviewer": "site-review-voOuh4nlFWFBejft2aZP5C_4ZQnSOLIJomq3z7qyfFE",
+      "scope": "This formalizes the separately phrased ambient potential request in Problem 32 on the regular spherical chart. The second sentence requests the entire family of first integrals.",
+      "source_statement": "The first sentence of Problem 32 in section 5.2, page 38, asks for the spherical potential in ambient Cartesian coordinates. Equation (32) and the passage surrounding equation (33) specify the system."
+    },
+    "dependencies": "The source dependencies are section 2 for the BKM polynomial data, equation (32) for Stäckel separation, equation (33) for transformation, and the page 38 coordinate identity. The Lean target imports Mathlib and defines a single proposition.",
+    "domains": "All polynomial coefficients, kinetic roots, ambient coordinates and separated coordinates are real. Both size parameters range over positive natural numbers. Row and column indices use zero-based finite sets.",
+    "nonvacuity": "Each consecutive root interval contains points away from the finite zero set of the nonzero polynomial m. The paper's residue identity constructs a point of the unit sphere from those nodes.",
+    "preparer": "site-publication-20274fe6e6a6f24ffb9ca11e4ae0bd0369e90ae4",
+    "reviewer": "site-review-voOuh4nlFWFBejft2aZP5C_4ZQnSOLIJomq3z7qyfFE",
+    "source_sha256": "f06adc4e127fd4393151dd545d3c672ccf5621e906c628fd556a01931c4798a1",
+    "target_digest": "9f413def3387cea975bda72b132092563b75b4d007826840a4a379f1c7b03a2a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section 5.2, PDF pages 37–38, Problem 32, first sentence on page 38",
+    "path": "README.md",
+    "prior_credit": "The paper identifies the KdV instance with the classical Neumann system and points to the sphero-ellipsoidal coordinate formula in Dullin et al., equations 15–16.",
+    "revision": "20274fe6e6a6f24ffb9ca11e4ae0bd0369e90ae4",
+    "sha256": "f06adc4e127fd4393151dd545d3c672ccf5621e906c628fd556a01931c4798a1"
+  },
+  "source_digest": "f06adc4e127fd4393151dd545d3c672ccf5621e906c628fd556a01931c4798a1",
+  "sources": {
+    "README.md": {
+      "sha256": "f06adc4e127fd4393151dd545d3c672ccf5621e906c628fd556a01931c4798a1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nby\n  classical\n  exact\n    ∀ (N n : ℕ), 0 < N → 0 < n →\n    ∀ (isTypeIV : Bool) (c m h hNew : Polynomial ℝ),\n      c.Monic → c.natDegree = 2 * N + n → m ≠ 0 → m.natDegree ≤ n →\n      (isTypeIV = true → m.natDegree < n ∧ c.coeff (2 * N + n - 1) = 0) →\n      h.natDegree < N → hNew.natDegree < N →\n    ∀ (a X : Fin (N + 1) → ℝ) (q : Fin N → ℝ),\n      StrictMono a →\n      (∀ i : Fin N, a i.castSucc < q i ∧ q i < a i.succ) →\n      Finset.sum Finset.univ (fun α => X α ^ 2) = 1 →\n      (∀ i, m.eval (q i) ≠ 0) →\n      let factor := fun α : Fin (N + 1) => Polynomial.X - Polynomial.C (a α)\n      let P : Polynomial ℝ :=\n        Finset.sum Finset.univ fun α =>\n          Polynomial.C (X α ^ 2) *\n            Finset.prod (Finset.univ.erase α) factor\n      P = Finset.prod Finset.univ (fun i => Polynomial.X - Polynomial.C (q i)) →\n      let F : Polynomial ℝ := Polynomial.C (-4) * Finset.prod Finset.univ factor\n      let denominator := m * F\n      let numerator := c - m * h + denominator * hNew\n      let coefficientMatrix : Matrix (Fin N) (Fin N) ℝ :=\n        fun i j => (Polynomial.modByMonic (denominator * Polynomial.X ^ j.val) P).coeff i.val\n      let rhs : Fin N → ℝ := fun i => (Polynomial.modByMonic numerator P).coeff i.val\n      let w : ℕ → ℝ := fun k =>\n        let replaced : Matrix (Fin N) (Fin N) ℝ :=\n          fun i j => if j.val = k then rhs i else coefficientMatrix i j\n        replaced.det / coefficientMatrix.det\n      let newPotential : ℝ → ℝ := fun t => numerator.eval t / denominator.eval t\n      coefficientMatrix.det ≠ 0 ∧\n        Finset.sum Finset.univ (fun i =>\n          newPotential (q i) /\n            Finset.prod (Finset.univ.erase i) (fun j => q i - q j)) =\n          w (N - 1)\n\n)\n",
+    "state": "preparing",
+    "target_digest": "9f413def3387cea975bda72b132092563b75b4d007826840a4a379f1c7b03a2a"
+  },
+  "target_id": "proposition"
+}
