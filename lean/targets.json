@@ -24,6 +24,30 @@
           "value": "对任意能隙数，由笛卡尔位置、固定的 BKM 参数及积分值参数计算球面 Benenti 约化的势能。"
         }
       },
+      "review": {
+        "boundary_cases": "The interlacing and nonzero denominator conditions specify the regular open chart. The one-gap case is included with a one by one matrix and an empty product.",
+        "correspondence": {
+          "conclusion": "Lean requires the remainder coefficient matrix to be invertible and identifies the potential with the final coefficient obtained from the determinant quotient.",
+          "correspondence": "The power order in the Stäckel system singles out the leading coefficient for the Hamiltonian. The Lagrange sum and the last column determinant quotient compute that coefficient from separated and ambient data respectively.",
+          "definitions": "The regular spherical chart gives a monic position polynomial with the separated nodes as roots. The matrix acts on coefficients of polynomial remainders, and the replaced column holds the remainder coefficients of the numerator.",
+          "hypotheses": "The positive dimensions, BKM polynomial data, ordered kinetic roots, level polynomials, unit sphere, strict interlacing and nonvanishing separated denominators are the inputs of the frozen calculation.",
+          "reviewer": "site-review-voOuh4nlFWFBejft2aZP5C_4ZQnSOLIJomq3z7qyfFE",
+          "scope": "This formalizes the separately phrased ambient potential request in Problem 32 on the regular spherical chart. The second sentence requests the entire family of first integrals.",
+          "source_statement": "The first sentence of Problem 32 in section 5.2, page 38, asks for the spherical potential in ambient Cartesian coordinates. Equation (32) and the passage surrounding equation (33) specify the system."
+        },
+        "dependencies": "The source dependencies are section 2 for the BKM polynomial data, equation (32) for Stäckel separation, equation (33) for transformation, and the page 38 coordinate identity. The Lean target imports Mathlib and defines a single proposition.",
+        "domains": "All polynomial coefficients, kinetic roots, ambient coordinates and separated coordinates are real. Both size parameters range over positive natural numbers. Row and column indices use zero-based finite sets.",
+        "evidence": {
+          "audit_sha256": "9a137e613254040378ac992c2f5518d19825f362c67143f597e20b4707b0f65a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "936b4b8d53bcb80727917641bacb3e39f8d3b4ee6cffea8214fb3eafebda2be5"
+        },
+        "nonvacuity": "Each consecutive root interval contains points away from the finite zero set of the nonzero polynomial m. The paper's residue identity constructs a point of the unit sphere from those nodes.",
+        "preparer": "site-publication-20274fe6e6a6f24ffb9ca11e4ae0bd0369e90ae4",
+        "reviewer": "site-review-voOuh4nlFWFBejft2aZP5C_4ZQnSOLIJomq3z7qyfFE",
+        "source_sha256": "f06adc4e127fd4393151dd545d3c672ccf5621e906c628fd556a01931c4798a1",
+        "target_digest": "9f413def3387cea975bda72b132092563b75b4d007826840a4a379f1c7b03a2a"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "20274fe6e6a6f24ffb9ca11e4ae0bd0369e90ae4",
         "sha256": "f06adc4e127fd4393151dd545d3c672ccf5621e906c628fd556a01931c4798a1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9f413def3387cea975bda72b132092563b75b4d007826840a4a379f1c7b03a2a"
     }
   }
