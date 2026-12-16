@@ -15,7 +15,7 @@ private theorem eval_fin {N : ℕ} {f : Polynomial ℝ} (h : f.degree < N) (x : 
         (Polynomial.sum_fin (fun k a => monomial k a) (by simp) h).trans (sum_monomial_eq f)
       rw [hs]
 
-private theorem ambient_formula {N : ℕ} (hN : 0 < N) (q : Fin N → ℝ)
+theorem ambient_formula {N : ℕ} (hN : 0 < N) (q : Fin N → ℝ)
     (hq : Function.Injective q) (P D B : Polynomial ℝ)
     (hP : P = ∏ i : Fin N, (X - C (q i))) (hD : ∀ i, D.eval (q i) ≠ 0) :
     let M : Matrix (Fin N) (Fin N) ℝ :=
@@ -106,34 +106,5 @@ private theorem ambient_formula {N : ℕ} (hN : 0 < N) (q : Fin N → ℝ)
   have hnat : (Lagrange.basis Finset.univ q i).natDegree = N - 1 := by
     simpa using Lagrange.natDegree_basis hinj hi
   rw [← hnat, coeff_natDegree, Lagrange.leadingCoeff_basis hinj hi, div_eq_mul_inv]
-
-theorem spherical_potential : wishpool_target_prop := by
-  classical
-  unfold wishpool_target_prop
-  intro N n hN _ isTypeIV c m h hNew _ _ _ _ _ _ _ a x q ha hq _ hm
-  let F : Polynomial ℝ := C (-4) * ∏ α : Fin (N+1), (X - C (a α))
-  let P : Polynomial ℝ :=
-    ∑ α : Fin (N+1), C (x α ^ 2) *
-      ∏ β ∈ Finset.univ.erase α, (X - C (a β))
-  change P = (∏ i : Fin N, (X - C (q i))) → _
-  intro hP
-  have hmono : StrictMono q := by
-    intro i j hij
-    have hsep : i.succ ≤ j.castSucc := by
-      change i.val + 1 ≤ j.val
-      exact Nat.succ_le_of_lt hij
-    exact (hq i).2.trans_le (ha.monotone hsep) |>.trans (hq j).1
-  have hF (i : Fin N) : F.eval (q i) ≠ 0 := by
-    simp only [F, eval_mul, eval_C, eval_prod, eval_sub, eval_X]
-    refine mul_ne_zero (by norm_num) (Finset.prod_ne_zero_iff.mpr ?_)
-    intro α _
-    apply sub_ne_zero.mpr
-    rcases le_or_gt α.val i.val with hle | hgt
-    · exact ne_of_gt ((ha.monotone (show α ≤ i.castSucc from hle)).trans_lt (hq i).1)
-    · exact ne_of_lt ((hq i).2.trans_le (ha.monotone (show i.succ ≤ α from hgt)))
-  have hD (i : Fin N) : (m * F).eval (q i) ≠ 0 := by
-    rw [eval_mul]
-    exact mul_ne_zero (hm i) (hF i)
-  exact ambient_formula hN q hmono.injective P (m * F) (c - m*h + (m*F)*hNew) hP hD
 
 end BkmPotential
